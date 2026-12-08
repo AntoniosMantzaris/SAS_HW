@@ -1,0 +1,34 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3
+4          *q11;
+5          proc format ;
+6             value CONTROLFmt 0='Low'
+7                          1='High';
+8             value POSTFmt 0='Low'
+9                          1='High';
+10         run;
+NOTE: PROC FORMAT library=WORK
+
+NOTE: Format CONTROLFMT has been output.
+NOTE: Format POSTFMT has been output.
+11         data LTT;
+12            input control post COUNT;
+13            datalines;
+18         ;
+NOTE: DATA WORK.LTT
+
+NOTE: Processing inline DATALINES (4 lines)
+
+NOTE: The data set WORK.LTT has 4 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+19         proc freq data=LTT order=data;
+20            format control CONTROLFmt. post POSTFmt.;
+21            tables control*post / agree;
+22            weight COUNT;
+23         run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.

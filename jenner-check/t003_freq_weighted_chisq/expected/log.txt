@@ -1,0 +1,36 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3
+4          *q2.5;
+5          proc format ;
+6             value TREATMENTFmt 0='Control'
+7                          1='Treatment';
+8             value QUANTITYFmt 0='Low'
+9                          1='High';
+10         run;
+NOTE: PROC FORMAT library=WORK
+
+NOTE: Format TREATMENTFMT has been output.
+NOTE: Format QUANTITYFMT has been output.
+11         data LTT;
+12            input TREATMENT QUANTITY COUNT;
+13            datalines;
+18         ;
+19
+NOTE: DATA WORK.LTT
+
+NOTE: Processing inline DATALINES (4 lines)
+
+NOTE: The data set WORK.LTT has 4 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+20         proc freq data=LTT order=data;
+21            format TREATMENT TREATMENTFmt. QUANTITY QUANTITYFmt.;
+22            tables TREATMENT*QUANTITY / chisq;
+23            weight COUNT;
+24         run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+25

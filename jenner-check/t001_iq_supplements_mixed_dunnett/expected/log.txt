@@ -1,0 +1,48 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3
+4          data iq ;
+5          input supplement$ iq@@ ;
+6          datalines ;
+17         ;
+NOTE: DATA WORK.IQ
+
+NOTE: Processing inline DATALINES (10 lines)
+
+NOTE: The data set WORK.IQ has 40 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+18         data iq2 ;
+19         input supplement$ iq@@ ;
+20         datalines ;
+26         ;
+NOTE: DATA WORK.IQ2
+
+NOTE: Processing inline DATALINES (5 lines)
+
+NOTE: The data set WORK.IQ2 has 20 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+27         DATA iqf;
+28         	SET iq iq2;
+29         run;
+NOTE: DATA WORK.IQF
+
+
+NOTE: There were 40 observations read from the data set WORK.IQ.
+NOTE: There were 20 observations read from the data set WORK.IQ2.
+NOTE: The data set WORK.IQF has 60 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+30
+31         PROC MIXED DATA=iqf METHOD=TYPE3;
+32         	CLASS supplement;
+33         	MODEL iq = supplement/SOLUTION;
+34         	LSMEANS supplement / DIFF=control('suppC') ADJUST=DUNNETT CL;
+35         RUN;
+NOTE: PROC MIXED data=WORK.IQF
+

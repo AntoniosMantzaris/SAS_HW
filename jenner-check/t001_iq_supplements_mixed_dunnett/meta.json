@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_iq_supplements_mixed_dunnett",
+  "source_file": "HW6again.sas",
+  "source_blob_sha": "306276593182398a3e626c52af648ad173579d71",
+  "source_commit": "d7cd1e23cc11b0818608d4bc0dccf6f792805ed1",
+  "notes": "HW6again.sas lines 1-32 byte-identical: inline iq data, PROC MIXED with Dunnett LSMEANS against suppC. No edits."
+}

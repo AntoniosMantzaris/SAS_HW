@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_freq_weighted_agree",
+  "source_file": "HW3again.sas",
+  "source_blob_sha": "a8cd4d6b515d3b7ff7d4ab6d7b857b17031bc514",
+  "source_commit": "d7cd1e23cc11b0818608d4bc0dccf6f792805ed1",
+  "notes": "HW3again.sas lines 517-536 byte-identical: q11 formats and weighted PROC FREQ agree. No edits."
+}

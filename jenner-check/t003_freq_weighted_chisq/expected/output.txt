@@ -1,0 +1,49 @@
+                                                   The Jenner System               03:17 Tuesday, December 8, 2026     1
+
+                                                   The FREQ Procedure
+
+                                             Table of TREATMENT by QUANTITY
+
+                                          TREATMENT     QUANTITY
+
+                                          Frequency|
+                                          Percent  |
+                                          Row Pct  |
+                                          Col Pct  |Low     |High    |  Total
+                                          ---------+--------+--------+
+                                          Control  |     77 |     23 |    100
+                                                   |  38.50 |  11.50 |  50.00
+                                                   |  77.00 |  23.00 |
+                                                   |  48.73 |  54.76 |
+                                          ---------+--------+--------+
+                                          Treatment|     81 |     19 |    100
+                                                   |  40.50 |   9.50 |  50.00
+                                                   |  81.00 |  19.00 |
+                                                   |  51.27 |  45.24 |
+                                          ---------+--------+--------+
+                                          Total         158       42      200
+                                                      79.00    21.00   100.00
+
+                                     Statistics for Table of TREATMENT by QUANTITY
+
+                                 Statistic                     DF       Value      Prob
+                                 ------------------------------------------------------
+                                 Chi-Square                     1      0.4822    0.4874
+                                 Likelihood Ratio Chi-Square    1      0.4828    0.4872
+                                 Continuity Adj. Chi-Square     1      0.2712    0.6025
+                                 Mantel-Haenszel Chi-Square     1      0.4798    0.4885
+                                 Phi Coefficient                      -0.0491
+                                 Contingency Coefficient               0.0490
+                                 Cramer's V                           -0.0491
+
+                                           Fisher's Exact Test
+                                           ----------------------------------
+                                           Cell (1,1) Frequency (F)        77
+                                           Left-sided Pr <= F          0.3014
+                                           Right-sided Pr >= F         0.8072
+
+                                           Table Probability (P)       0.1086
+                                           Two-sided Pr <= P           0.6029
+
+                                                   Sample Size = 200
+

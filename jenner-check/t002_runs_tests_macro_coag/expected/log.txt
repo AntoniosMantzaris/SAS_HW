@@ -1,0 +1,224 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3
+4          *Runs tests;
+5          %MACRO RUNSCUC(data=,var=,alpha=);
+6          PROC IML;
+7          use &data;
+8          read all var {&var};
+9          close &data;
+10
+11         X=&var;
+12         X=X[loc(cmiss(X)<1)];
+13         n=nROW(X);
+14         MED=median(X);
+15
+16         XC=X;
+17         DO i=1 to n by 1;
+18         	IF (XC[i] >= MED) then XC[i]=1;
+19         	ELSE XC[i]=0;
+20         END;
+21
+22         n1C=sum(XC);
+23         n2C=n-n1C;
+24
+25         RC=1;
+26         DO i=2 to n by 1;
+27         	if(XC[i] ^= XC[i-1]) then RC=RC+1;
+28         END;
+29
+30         MUC=1+(2*n1C*n2C)/(n1C+n2C);
+31         VARC=2*n1C*n2C*(2*n1C*n2C-n1C-n2C)/((n1C+n2C-1)*(n1C+n2C)**2);
+32
+33         SC=(RC-MUC)/SQRT(VARC);
+34         TC=QUANTILE('NORMAL',&alpha/2);
+35         TCU=QUANTILE('NORMAL',1-&alpha/2);
+36         PC=(1-CDF('NORMAL',abs(SC)))*2;
+37
+38         XUC=REPEAT(0,n-1,1);
+39         TIES=0;
+40         DO i=1 to (n-1) by 1;
+41         	IF (X[i+1] > X[i]) then XUC[i]=1;
+42         	IF (X[i+1] < X[i]) then XUC[i]=0;
+43         	IF (X[i+1] = X[i]) then XUC[i]=XUC[i-1];
+44         	IF (X[i+1] = X[i]) then TIES=TIES+1;
+45         END;
+46
+47         RUC=1;
+48         DO i=2 to (n-1) by 1;
+49         	if(XUC[i] ^= XUC[i-1]) then RUC=RUC+1;
+50         END;
+51
+52         MUUC=(2*(n-TIES)-1)/3;
+53         VARUC=(16*(n-TIES)-29)/90;
+54
+55         SUC=(RUC-MUUC)/SQRT(VARUC);
+56         TUC=QUANTILE('NORMAL',&alpha/2);
+57         TUCU=QUANTILE('NORMAL',1-&alpha/2);
+58         PUC=(1-CDF('NORMAL',abs(SUC)))*2;
+59
+60         PRINT("Median based (conditional) runs test");
+61         PRINT(RC||MUC||sqrt(VARC)||PC||SC||TC||TCU||n);
+62         PRINT("(unconditional) runst test for serial randomness");
+63         PRINT(TIES);
+64         PRINT(RUC||MUUC||sqrt(VARUC)||PUC||SUC||TUC||TUCU||(n-TIES));
+65         quit;
+66         %MEND;
+67
+68
+69
+70         data iq;
+71         input supplement$ iq@@ ;
+72         datalines ;
+83         ;
+NOTE: DATA WORK.IQ
+
+NOTE: Processing inline DATALINES (10 lines)
+
+NOTE: The data set WORK.IQ has 40 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+84         PROC MIXED DATA=iq METHOD=TYPE3 CL;
+85         CLASS supplement;
+86         MODEL iq = supplement /SOLUTION outp=pred CL;
+87         lsmeans supplement/ cl;
+88         RUN;
+NOTE: PROC MIXED data=WORK.IQ
+
+NOTE: The data set WORK.PRED has 40 observations and 9 variables.
+89         proc ttest data=iq;
+90         class supplement;
+91         var iq;
+92         run;
+NOTE: PROC TTEST data=WORK.IQ
+
+NOTE: PROC TTEST statement used.
+93         proc npar1way DATA=iq wilcoxon;
+94         class supplement;
+95         var iq;
+96         run;
+NOTE: PROC NPAR1WAY data=WORK.IQ
+
+97         PROC UNIVARIATE DATA=PRED NORMAL;		*MODEL RESP = TRT/SOLUTION OUTP=PRED CL;
+98         VAR RESID;
+99         PROBPLOT RESID /NORMAL(MU=est SIGMA=est);
+100        HISTOGRAM RESID /NORMAL(MU=est SIGMA=est);
+101        RUN;
+NOTE: PROC UNIVARIATE
+102
+103        data iq2 ;
+104        input supplement$ iq@@ ;
+105        datalines ;
+111        ;
+NOTE: DATA WORK.IQ2
+
+NOTE: Processing inline DATALINES (5 lines)
+
+NOTE: The data set WORK.IQ2 has 20 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+112        DATA iqf;
+113        	SET iq iq2;
+114        run;
+NOTE: DATA WORK.IQF
+
+
+NOTE: There were 40 observations read from the data set WORK.IQ.
+NOTE: There were 20 observations read from the data set WORK.IQ2.
+NOTE: The data set WORK.IQF has 60 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+115        PROC MIXED DATA=iqf METHOD=TYPE3 CL;
+116        CLASS supplement;
+117        MODEL iq = supplement /SOLUTION CL;
+118        lsmeans supplement/diff cl;
+119        RUN;
+NOTE: PROC MIXED data=WORK.IQF
+
+120
+121
+122
+123        *q4.4;
+124        data COAG ;
+125        input Patient C K@@;
+126        datalines ;
+134        ;
+135        run;
+NOTE: DATA WORK.COAG
+
+NOTE: Processing inline DATALINES (7 lines)
+
+NOTE: The data set WORK.COAG has 21 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+136        proc sort data=coag;
+137        	by Patient;
+138        run;
+NOTE: PROC SORT data=WORK.COAG
+
+NOTE: There were 21 observations read from the data set WORK.COAG.
+NOTE: The data set WORK.COAG has 21 observations and 3 variables.
+NOTE: PROC SORT statement used.
+139        proc transpose data=COAG out=COAG2;
+140           by Patient;
+141        run;
+NOTE: PROC TRANSPOSE data=WORK.COAG
+
+NOTE: The data set WORK.COAG2 has 42 observations and 3 variables.
+142        data COAG2;
+143        	SET COAG2(rename=(col1=measurement));
+144        run;
+NOTE: DATA WORK.COAG2
+
+
+NOTE: There were 42 observations read from the data set WORK.COAG2.
+NOTE: The data set WORK.COAG2 has 42 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+145
+146        ods output SolutionR=EBLUPdata;
+147        proc mixed data=COAG2 method=TYPE3 cl;
+148        class Patient;
+149        model measurement = /solution outp=pred cl;
+150        random Patient/solution;						*ICC=σ_G^2/(σ_G^2+σ_E^2);
+151        run;
+NOTE: PROC MIXED data=WORK.COAG2
+
+NOTE: The data set WORK.PRED has 42 observations and 10 variables.
+152
+153        proc sort data=EBLUPdata;
+154        by Patient;
+155        run;
+NOTE: PROC SORT data=WORK.EBLUPDATA
+
+NOTE: There were 21 observations read from the data set WORK.EBLUPDATA.
+NOTE: The data set WORK.EBLUPDATA has 21 observations and 7 variables.
+NOTE: PROC SORT statement used.
+156        %RUNSCUC(data=EBLUPdata,var=Estimate,alpha=0.05);
+NOTE: PROC IML 
+
+
+NOTE: PROC IML elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+157        proc sort data=pred;
+158        by Patient;
+159        run;
+NOTE: PROC SORT data=WORK.PRED
+
+NOTE: There were 42 observations read from the data set WORK.PRED.
+NOTE: The data set WORK.PRED has 42 observations and 10 variables.
+NOTE: PROC SORT statement used.
+160        %RUNSCUC(data=pred,var=Resid,alpha=0.05);
+NOTE: PROC IML 
+
+
+NOTE: PROC IML elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds

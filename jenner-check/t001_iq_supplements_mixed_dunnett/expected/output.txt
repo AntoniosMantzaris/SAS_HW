@@ -1,0 +1,89 @@
+                                                   The Jenner System               03:16 Tuesday, December 8, 2026     1
+
+                                                  The Mixed Procedure
+                                                   Model Information           
+
+                                         Data Set                      WORK.IQF
+                                         Dependent Variable                  iq
+                                         Covariance Structure          Diagonal
+                                         Estimation Method               Type 3
+                                         Residual Variance Method       Profile
+                                         Fixed Effects SE Method    Model-Based
+                                         Degrees of Freedom Method     Residual
+
+                                                Class Level Information        
+
+                                        Class         Levels  Values           
+                                        ----------  --------  -----------------
+                                        supplement         3  suppA suppB suppC
+
+                                                      Dimensions           
+
+                                            Covariance Parameters         1
+                                            Columns in X                  4
+                                            Columns in Z                  0
+                                            Subjects                      1
+                                            Max Obs per Subject          60
+
+                                                Number of Observations          
+
+                                       Number of Observations Read            60
+                                       Number of Observations Used            60
+                                       Number of Observations Not Used         0
+
+                                               Convergence criteria met.
+
+
+                                                Type 3 Analysis of Variance                                                 
+
+Source            DF  Sum of Squares  Mean Square  Expected Mean Square           Error Term    Error DF   F Value    Pr > F
+----------  --------  --------------  -----------  -----------------------------  ------------  --------  --------  --------
+supplement         2      740.750333   370.375167  Var(Residual) + Q(supplement)  MS(Residual)        57      6.24    0.0035
+Residual          57     3380.839000    59.312965  Var(Residual)                                                            
+
+                                             Covariance Parameter Estimates
+
+                                             Cov Parm  Estimate
+                                             --------  --------
+                                             Residual   59.3130
+
+                                                     Fit Statistics          
+
+                                           Statistic                    Value
+                                           ------------------------  --------
+                                           -2 Res Log Likelihood        403.5
+                                           AIC (Smaller is Better)      405.5
+                                           AICC (Smaller is Better)     405.5
+                                           BIC (Smaller is Better)      407.5
+
+                                               Solution for Fixed Effects                          
+
+                     Effect      supplement  Estimate  Standard Error        DF   t Value  Pr > |t|
+                     ----------  ----------  --------  --------------  --------  --------  --------
+                     Intercept                 112.21          1.7221        57     65.16    <.0001
+                     supplement  suppA        -8.6050          2.4354        57     -3.53    0.0008
+                     supplement  suppB        -4.4500          2.4354        57     -1.83    0.0729
+                     supplement  suppC              0               .         .         .         .
+
+                                             Type 3 Tests of Fixed Effects           
+
+                                   Effect        Num DF    Den DF   F Value    Pr > F
+                                   ----------  --------  --------  --------  --------
+                                   supplement         2        57      6.24    0.0035
+
+                                                  Least Squares Means                                       
+                                                   Effect=supplement                                        
+
+            supplement  Estimate  Standard Error        DF   t Value  Pr > |t|     Alpha     Lower     Upper
+            ----------  --------  --------------  --------  --------  --------  --------  --------  --------
+            suppA         103.60          1.7221        57     60.16    <.0001      0.05    100.15    107.05
+            suppB         107.76          1.7221        57     62.57    <.0001      0.05    104.31    111.20
+            suppC         112.21          1.7221        57     65.16    <.0001      0.05    108.76    115.65
+
+                                                            Differences of Least Squares Means                                                            
+                                                                    Effect=supplement                                                                     
+
+supplement  _supplement  Estimate  Standard Error        DF   t Value  Pr > |t|  Adjustment      Adj P     Alpha     Lower     Upper  Adj Lower  Adj Upper
+----------  -----------  --------  --------------  --------  --------  --------  -----------  --------  --------  --------  --------  ---------  ---------
+suppA       suppC         -8.6050          2.4354        57     -3.53    0.0008  Dunnett-Hsu    0.0016      0.05  -13.4819   -3.7281   -14.1289    -3.0811
+suppB       suppC         -4.4500          2.4354        57     -1.83    0.0729  Dunnett-Hsu    0.1295      0.05   -9.3269    0.4269    -9.9739     1.0739
