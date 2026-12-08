@@ -1,0 +1,459 @@
+                                                   The Jenner System               03:16 Tuesday, December 8, 2026     1
+
+                                                  The Mixed Procedure
+                                                   Model Information           
+
+                                         Data Set                       WORK.IQ
+                                         Dependent Variable                  iq
+                                         Covariance Structure          Diagonal
+                                         Estimation Method               Type 3
+                                         Residual Variance Method       Profile
+                                         Fixed Effects SE Method    Model-Based
+                                         Degrees of Freedom Method     Residual
+
+                                                Class Level Information     
+
+                                           Class         Levels  Values     
+                                           ----------  --------  -----------
+                                           supplement         2  suppA suppB
+
+                                                      Dimensions           
+
+                                            Covariance Parameters         1
+                                            Columns in X                  3
+                                            Columns in Z                  0
+                                            Subjects                      1
+                                            Max Obs per Subject          40
+
+                                                Number of Observations          
+
+                                       Number of Observations Read            40
+                                       Number of Observations Used            40
+                                       Number of Observations Not Used         0
+
+                                               Convergence criteria met.
+
+
+                                                Type 3 Analysis of Variance                                                 
+
+Source            DF  Sum of Squares  Mean Square  Expected Mean Square           Error Term    Error DF   F Value    Pr > F
+----------  --------  --------------  -----------  -----------------------------  ------------  --------  --------  --------
+supplement         1      172.640250   172.640250  Var(Residual) + Q(supplement)  MS(Residual)        38      3.36    0.0747
+Residual          38     1952.929500    51.392882  Var(Residual)                                                            
+
+                                             Covariance Parameter Estimates         
+
+                                    Cov Parm  Estimate     Alpha     Lower     Upper
+                                    --------  --------  --------  --------  --------
+                                    Residual   51.3929    0.0500   34.3248   85.3610
+
+                                                     Fit Statistics          
+
+                                           Statistic                    Value
+                                           ------------------------  --------
+                                           -2 Res Log Likelihood        263.5
+                                           AIC (Smaller is Better)      265.5
+                                           AICC (Smaller is Better)     265.6
+                                           BIC (Smaller is Better)      267.2
+
+                                               Solution for Fixed Effects                                         
+
+      Effect      supplement  Estimate  Standard Error        DF   t Value  Pr > |t|     Alpha     Lower     Upper
+      ----------  ----------  --------  --------------  --------  --------  --------  --------  --------  --------
+      Intercept                 107.76          1.6030        38     67.22    <.0001      0.05    104.51    111.00
+      supplement  suppA        -4.1550          2.2670        38     -1.83    0.0747      0.05   -8.7443    0.4343
+      supplement  suppB              0               .         .         .         .         .         .         .
+
+                                             Type 3 Tests of Fixed Effects           
+
+                                   Effect        Num DF    Den DF   F Value    Pr > F
+                                   ----------  --------  --------  --------  --------
+                                   supplement         1        38      3.36    0.0747
+
+                                                  Least Squares Means                                       
+                                                   Effect=supplement                                        
+
+            supplement  Estimate  Standard Error        DF   t Value  Pr > |t|     Alpha     Lower     Upper
+            ----------  --------  --------------  --------  --------  --------  --------  --------  --------
+            suppA         103.60          1.6030        38     64.63    <.0001      0.05    100.35    106.85
+            suppB         107.76          1.6030        38     67.22    <.0001      0.05    104.51    111.00
+
+                                                   The Jenner System               03:16 Tuesday, December 8, 2026     2
+
+                                                  The TTEST Procedure
+                                                     Variable:  iq
+
+                 supplement  Method                N      Mean   Std Dev   Std Err   Minimum   Maximum
+                 ----------  -------------  --------  --------  --------  --------  --------  --------
+                 suppA                            20     103.6    5.0523    1.1297   93.7000     110.0
+                 suppB                            20     107.8    8.7898    1.9655   97.0000     132.4
+                 Diff (1-2)  Pooled                    -4.1550    7.1689    2.2670                    
+                 Diff (1-2)  Satterthwaite             -4.1550              2.2670                    
+
+                                                         95% CL Mean                  95% CL Std Dev
+                 supplement  Method             Mean     Lower     Upper   Std Dev     Lower     Upper
+                 ----------  -------------  --------  --------  --------  --------  --------  --------
+                 suppA                         103.6     101.2     106.0    5.0523    3.8422    7.3792
+                 suppB                         107.8     103.6     111.9    8.7898    6.6846   12.8381
+                 Diff (1-2)  Pooled          -4.1550   -8.7443    0.4343    7.1689    5.8587    9.2391
+                 Diff (1-2)  Satterthwaite   -4.1550   -8.7828    0.4728                              
+
+                                 Method         Variances        DF   t Value  Pr > |t|
+                                 -------------  ---------  --------  --------  --------
+                                 Pooled         Equal            38     -1.83    0.0747
+                                 Satterthwaite  Unequal      30.319     -1.83    0.0767
+
+                                                 Equality of Variances              
+
+                                    Method      Num DF    Den DF   F Value    Pr > F
+                                    --------  --------  --------  --------  --------
+                                    Folded F        19        19      3.03    0.0200
+
+
+                                                   The Jenner System               03:16 Tuesday, December 8, 2026     3
+
+                                                 The NPAR1WAY Procedure
+                                      Wilcoxon Scores (Rank Sums) for Variable iq                     
+                                           Classified by Variable supplement                          
+
+                  supplement         N  Sum of Scores  Expected Under H0  Std Dev Under H0  Mean Score
+                  ----------  --------  -------------  -----------------  ----------------  ----------
+                  suppB             20       469.5000           410.0000           36.9598     23.4750
+                  suppA             20       350.5000           410.0000           36.9598     17.5250
+
+                                           Average scores were used for ties.
+
+                                                Wilcoxon Two-Sample Test          
+
+                                      Statistic                              Value
+                                      ----------------------------------  --------
+                                      Statistic (S)                       469.5000
+                                      Z                                     1.5963
+                                      One-Sided Pr > Z                      0.0552
+                                      Two-Sided Pr > |Z|                    0.1104
+                                      t Approximation One-Sided Pr > Z      0.0592
+                                      t Approximation Two-Sided Pr > |Z|    0.1185
+
+                                       Z includes a continuity correction of 0.5.
+
+                                                  Kruskal-Wallis Test   
+
+                                               Statistic           Value
+                                               ---------------  --------
+                                               Chi-Square         2.5916
+                                               DF                      1
+                                               Pr > Chi-Square    0.1074
+
+
+                                                   The Jenner System               03:16 Tuesday, December 8, 2026     4
+
+                                                The UNIVARIATE Procedure
+                                                    Variable:  Resid
+
+                                                        Moments
+
+                            N                          40    Sum Weights                 40
+                            Mean               -8.882E-15    Sum Observations    -3.553E-13
+                            Std Deviation      7.07637728    Variance            50.0751154
+                            Skewness            0.8734462    Kurtosis            2.18123908
+                            Uncorrected SS      1952.9295    Corrected SS         1952.9295
+                            Coeff Variation    -7.9673E16    Std Error Mean      1.11887349
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     -0.00000     Std Deviation            7.07638
+                                 Median    1.90000     Variance                50.07512
+                                 Mode      2.70000     Range                   35.40000
+                                                       Interquartile Range     10.97250
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  -794E-17    Pr > |t|    1.0000
+                                    Sign           M         2    Pr >= |M|   0.6358
+                                    Signed Rank    S       -43    Pr >= |S|   0.5698
+
+
+                                                  Tests for Normality
+ 
+                              Test                  --Statistic---    ------p Value------
+
+                              Shapiro-Wilk          W     0.903682    Pr < W       0.0025
+                              Kolmogorov-Smirnov    D     0.141911    Pr > D       0.0416
+                              Cramer-von Mises      W-Sq  0.164475    Pr > W-Sq    0.0160
+                              Anderson-Darling      A-Sq  1.068700    Pr > A-Sq    0.0078
+
+                                                Quantiles (Definition 5)
+
+                                                Level       Quantile
+                                                ----------  --------
+                                                100% Max     24.6450
+                                                99%          24.6450
+                                                95%           9.2950
+                                                90%           6.3225
+                                                75% Q3        4.4225
+                                                50% Median    1.9000
+                                                25% Q1       -6.5500
+                                                10%          -8.8050
+                                                5%           -9.4275
+                                                1%          -10.7550
+                                                0% Min      -10.7550
+
+                                                  Extreme Observations         
+
+                                               Lowest             Highest
+                                            Value       Obs     Value       Obs
+                                         --------  --------  --------  --------
+                                          -10.755        11     6.245         4
+                                           -9.900        35     6.400        28
+                                           -8.955         7     7.045        15
+                                           -8.855         8    11.545        20
+                                           -8.755         2    24.645         5
+
+
+
+
+      Fitted Normal Distribution for Resid
+
+      Parameters for Normal Distribution
+
+Parameter   Symbol    Estimate
+---------   ------    --------
+Mean        Mu        -888E-17
+Std Dev     Sigma     7.076377
+
+      Goodness-of-Fit Tests for Normal Distribution
+
+Test                         Statistic   p Value             
+------------------  ----    ----------   -----------   ------
+Kolmogorov-Smirnov  D       0.14191101   Pr > D         0.042
+Cramer-von Mises    W-Sq     0.1644752   Pr > W-Sq      0.016
+Anderson-Darling    A-Sq    1.06869978   Pr > A-Sq      0.008
+
+      Quantiles for Normal Distribution
+
+            ------Quantile------  
+ Percent     Observed    Estimated
+     1.0    -10.75500    -16.46212
+     5.0     -9.42750    -11.63960
+    10.0     -8.80500     -9.06874
+    25.0     -6.55000     -4.77294
+    50.0      1.90000     -0.00000
+    75.0      4.42250      4.77294
+    90.0      6.32250      9.06874
+    95.0      9.29500     11.63960
+    99.0     24.64500     16.46212
+
+
+                                                   The Jenner System               03:16 Tuesday, December 8, 2026     5
+
+                                                  The Mixed Procedure
+                                                   Model Information           
+
+                                         Data Set                      WORK.IQF
+                                         Dependent Variable                  iq
+                                         Covariance Structure          Diagonal
+                                         Estimation Method               Type 3
+                                         Residual Variance Method       Profile
+                                         Fixed Effects SE Method    Model-Based
+                                         Degrees of Freedom Method     Residual
+
+                                                Class Level Information        
+
+                                        Class         Levels  Values           
+                                        ----------  --------  -----------------
+                                        supplement         3  suppA suppB suppC
+
+                                                      Dimensions           
+
+                                            Covariance Parameters         1
+                                            Columns in X                  4
+                                            Columns in Z                  0
+                                            Subjects                      1
+                                            Max Obs per Subject          60
+
+                                                Number of Observations          
+
+                                       Number of Observations Read            60
+                                       Number of Observations Used            60
+                                       Number of Observations Not Used         0
+
+                                               Convergence criteria met.
+
+
+                                                Type 3 Analysis of Variance                                                 
+
+Source            DF  Sum of Squares  Mean Square  Expected Mean Square           Error Term    Error DF   F Value    Pr > F
+----------  --------  --------------  -----------  -----------------------------  ------------  --------  --------  --------
+supplement         2      740.750333   370.375167  Var(Residual) + Q(supplement)  MS(Residual)        57      6.24    0.0035
+Residual          57     3380.839000    59.312965  Var(Residual)                                                            
+
+                                             Covariance Parameter Estimates         
+
+                                    Cov Parm  Estimate     Alpha     Lower     Upper
+                                    --------  --------  --------  --------  --------
+                                    Residual   59.3130    0.0500   42.3918   88.9069
+
+                                                     Fit Statistics          
+
+                                           Statistic                    Value
+                                           ------------------------  --------
+                                           -2 Res Log Likelihood        403.5
+                                           AIC (Smaller is Better)      405.5
+                                           AICC (Smaller is Better)     405.5
+                                           BIC (Smaller is Better)      407.5
+
+                                               Solution for Fixed Effects                                         
+
+      Effect      supplement  Estimate  Standard Error        DF   t Value  Pr > |t|     Alpha     Lower     Upper
+      ----------  ----------  --------  --------------  --------  --------  --------  --------  --------  --------
+      Intercept                 112.21          1.7221        57     65.16    <.0001      0.05    108.76    115.65
+      supplement  suppA        -8.6050          2.4354        57     -3.53    0.0008      0.05  -13.4819   -3.7281
+      supplement  suppB        -4.4500          2.4354        57     -1.83    0.0729      0.05   -9.3269    0.4269
+      supplement  suppC              0               .         .         .         .         .         .         .
+
+                                             Type 3 Tests of Fixed Effects           
+
+                                   Effect        Num DF    Den DF   F Value    Pr > F
+                                   ----------  --------  --------  --------  --------
+                                   supplement         2        57      6.24    0.0035
+
+                                                  Least Squares Means                                       
+                                                   Effect=supplement                                        
+
+            supplement  Estimate  Standard Error        DF   t Value  Pr > |t|     Alpha     Lower     Upper
+            ----------  --------  --------------  --------  --------  --------  --------  --------  --------
+            suppA         103.60          1.7221        57     60.16    <.0001      0.05    100.15    107.05
+            suppB         107.76          1.7221        57     62.57    <.0001      0.05    104.31    111.20
+            suppC         112.21          1.7221        57     65.16    <.0001      0.05    108.76    115.65
+
+                                          Differences of Least Squares Means                                      
+                                                   Effect=supplement                                              
+
+     supplement  _supplement  Estimate  Standard Error        DF   t Value  Pr > |t|     Alpha     Lower     Upper
+     ----------  -----------  --------  --------------  --------  --------  --------  --------  --------  --------
+     suppA       suppB         -4.1550          2.4354        57     -1.71    0.0934      0.05   -9.0319    0.7219
+     suppA       suppC         -8.6050          2.4354        57     -3.53    0.0008      0.05  -13.4819   -3.7281
+     suppB       suppC         -4.4500          2.4354        57     -1.83    0.0729      0.05   -9.3269    0.4269
+
+                                                   The Jenner System               03:16 Tuesday, December 8, 2026     6
+
+                                                  The Mixed Procedure
+                                                   Model Information               
+
+                                     Data Set                            WORK.COAG2
+                                     Dependent Variable                 measurement
+                                     Covariance Structure       Variance Components
+                                     Estimation Method                       Type 3
+                                     Residual Variance Method               Profile
+                                     Fixed Effects SE Method            Model-Based
+                                     Degrees of Freedom Method          Containment
+
+                                                Class Level Information                         
+
+                       Class       Levels  Values                                               
+                       --------  --------  -----------------------------------------------------
+                       Patient         21  1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21
+
+                                                      Dimensions           
+
+                                            Covariance Parameters         2
+                                            Columns in X                  1
+                                            Columns in Z                 21
+                                            Subjects                      1
+                                            Max Obs per Subject          42
+
+                                                Number of Observations          
+
+                                       Number of Observations Read            42
+                                       Number of Observations Used            42
+                                       Number of Observations Not Used         0
+
+                                               Convergence criteria met.
+
+
+                                                Type 3 Analysis of Variance                                                
+
+Source          DF  Sum of Squares  Mean Square  Expected Mean Square            Error Term    Error DF   F Value    Pr > F
+--------  --------  --------------  -----------  ------------------------------  ------------  --------  --------  --------
+Patient         20     7364.476190   368.223810  Var(Residual) + 2 Var(Patient)  MS(Residual)        21      2.97    0.0083
+Residual        21     2600.000000   123.809524  Var(Residual)                                                             
+
+                                             Covariance Parameter Estimates         
+
+                                    Cov Parm  Estimate     Alpha     Lower     Upper
+                                    --------  --------  --------  --------  --------
+                                    Patient     122.21    0.0500   55.6577    450.69
+                                    Residual    123.81    0.0500   73.2830    252.85
+
+                                                     Fit Statistics          
+
+                                           Statistic                    Value
+                                           ------------------------  --------
+                                           -2 Res Log Likelihood        339.5
+                                           AIC (Smaller is Better)      343.5
+                                           AICC (Smaller is Better)     343.8
+                                           BIC (Smaller is Better)      345.5
+
+                                              Solution for Fixed Effects                                   
+
+            Effect     Estimate  Standard Error        DF   t Value  Pr > |t|     Alpha     Lower     Upper
+            ---------  --------  --------------  --------  --------  --------  --------  --------  --------
+            Intercept    124.52          2.9610        20     42.06    <.0001      0.05    118.35    130.70
+
+                                              Solution for Random Effects                       
+
+                        Effect    Patient   Estimate  Std Err Pred        DF   t Value  Pr > |t|
+                        --------  --------  --------  ------------  --------  --------  --------
+                        Patient   1           0.9798        6.7047        21      0.15    0.8852
+                        Patient   2          -6.3216        6.7047        21     -0.94    0.3565
+                        Patient   3           4.9624        6.7047        21      0.74    0.4674
+                        Patient   4          -2.0071        6.7047        21     -0.30    0.7676
+                        Patient   5          13.2595        6.7047        21      1.98    0.0612
+                        Patient   6         -29.2215        6.7047        21     -4.36    0.0003
+                        Patient   7          -6.9853        6.7047        21     -1.04    0.3093
+                        Patient   8           9.6088        6.7047        21      1.43    0.1665
+                        Patient   9          -2.0071        6.7047        21     -0.30    0.7676
+                        Patient   10         -1.3433        6.7047        21     -0.20    0.8431
+                        Patient   11          1.3117        6.7047        21      0.20    0.8468
+                        Patient   12          8.9450        6.7047        21      1.33    0.1964
+                        Patient   13          8.6131        6.7047        21      1.28    0.2129
+                        Patient   14         -3.3346        6.7047        21     -0.50    0.6241
+                        Patient   15         -3.0027        6.7047        21     -0.45    0.6588
+                        Patient   16         -5.3259        6.7047        21     -0.79    0.4359
+                        Patient   17          5.9581        6.7047        21      0.89    0.3843
+                        Patient   18          6.9537        6.7047        21      1.04    0.3115
+                        Patient   19          3.3030        6.7047        21      0.49    0.6274
+                        Patient   20          3.6349        6.7047        21      0.54    0.5934
+                        Patient   21         -7.9810        6.7047        21     -1.19    0.2472
+
+                                                   The Jenner System               03:16 Tuesday, December 8, 2026     7
+
+Median based (conditional) runs test
+
+        12  11.47619 2.2279405 0.8141239 0.2351093 -1.959964  1.959964        21
+
+(unconditional) runst test for serial randomness
+
+       0
+
+        15 13.666667 1.8469194 0.4703419 0.7219229 -1.959964  1.959964        21
+
+
+                                                   The Jenner System               03:16 Tuesday, December 8, 2026     8
+
+Median based (conditional) runs test
+
+        21        22 3.2006097 0.7547058  -0.31244 -1.959964  1.959964        42
+
+(unconditional) runst test for serial randomness
+
+       1
+
+        28        27 2.6394444 0.7047862 0.3788676 -1.959964  1.959964        41
+

@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_freq_weighted_chisq",
+  "source_file": "HW2again.sas",
+  "source_blob_sha": "b7e0ab473fa4f1c759e6ee95719605831b8b3a50",
+  "source_commit": "d7cd1e23cc11b0818608d4bc0dccf6f792805ed1",
+  "notes": "HW2again.sas lines 84-105 byte-identical: q2.5 formats and weighted PROC FREQ chisq. No edits."
+}

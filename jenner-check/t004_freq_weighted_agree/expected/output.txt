@@ -1,0 +1,42 @@
+                                                   The Jenner System               03:17 Tuesday, December 8, 2026     1
+
+                                                   The FREQ Procedure
+
+                                                Table of control by post
+
+                                          control     post
+
+                                          Frequency|
+                                          Percent  |
+                                          Row Pct  |
+                                          Col Pct  |Low     |High    |  Total
+                                          ---------+--------+--------+
+                                          Low      |     70 |      7 |     77
+                                                   |  70.00 |   7.00 |  77.00
+                                                   |  90.91 |   9.09 |
+                                                   |  86.42 |  36.84 |
+                                          ---------+--------+--------+
+                                          High     |     11 |     12 |     23
+                                                   |  11.00 |  12.00 |  23.00
+                                                   |  47.83 |  52.17 |
+                                                   |  13.58 |  63.16 |
+                                          ---------+--------+--------+
+                                          Total          81       19      100
+                                                      81.00    19.00   100.00
+
+                                        Statistics for Table of control by post
+
+                                                     McNemar's Test
+
+                                            Chi-Square       DF   Pr > ChiSq
+                                            --------------------------------
+                                                0.8889        1       0.3458
+
+                                                Simple Kappa Coefficient
+
+                                    Estimate Standard Error     95% Confidence Limits
+                                  ---------------------------------------------------
+                                      0.4588         0.1079       0.2474       0.6702
+
+                                                   Sample Size = 100
+

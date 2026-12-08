@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-08T03:17:02.004942Z",
+  "_captured_run_id": "r_0ddd4a791e4a466bbef3ab31a8a53031",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: PROC FORMAT library=WORK",
+    "NOTE: The data set WORK.LTT has 4 observations and 3 variables.",
+    "NOTE: PROC FREQ",
+    "NOTE: PROC FREQ statement used."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_runs_tests_macro_coag",
+  "source_file": "HW4again.sas",
+  "source_blob_sha": "95038f3f3585e70a20a0119afbbcbed54d13a633",
+  "source_commit": "d7cd1e23cc11b0818608d4bc0dccf6f792805ed1",
+  "notes": "HW4again.sas lines 1-157 byte-identical: RUNSCUC macro, iq data, COAG random-effects model and runs tests. No edits."
+}
